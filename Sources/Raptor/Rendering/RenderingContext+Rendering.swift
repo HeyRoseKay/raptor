@@ -69,8 +69,8 @@ package extension RenderingContext {
         using layout: any Layout
     ) -> RenderedPage {
         let path =
-            category.map { "categories/\($0.convertedToSlug())" } ??
-            "categories"
+            category.map { "tags/\($0.convertedToSlug())" } ??
+            "tags"
 
         let metadata = PageMetadata(
             title: "Categories",
@@ -110,8 +110,8 @@ package extension RenderingContext {
         using layout: any Layout
     ) -> RenderedPage {
         let path = category is AllTagsCategory
-            ? "categories"
-            : "categories/\(category.name.convertedToSlug())"
+            ? "tags"
+            : "tags/\(category.name.convertedToSlug())"
 
         let metadata = PageMetadata(
             title: "Categories",
