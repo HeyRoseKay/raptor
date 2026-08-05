@@ -61,4 +61,10 @@
     } else {
         applyScheme(getPref());
     }
+
+    // Restore saved accent theme before first paint to prevent flash of the build-time default
+    const savedTheme = localStorage.getItem("custom-theme-id");
+    if (savedTheme) {
+        root.setAttribute("data-theme", savedTheme);
+    }
 })();

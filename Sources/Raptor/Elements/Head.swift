@@ -35,6 +35,7 @@ struct Head {
         case twitterCardStyle
 
         // HTTP-equivalent metadata
+        case colorScheme
         case contentSecurityPolicy
     }
 
@@ -158,6 +159,10 @@ struct Head {
         output[.characterEncoding] = Metadata.utf8
         output[.viewport] = Metadata.flexibleViewport
         output[.canonicalURL] = Resource(href: pageMetadata.url, rel: "canonical")
+
+        if siteContext.colorScheme == .automatic {
+            output[.colorScheme] = Metadata(name: "color-scheme", content: "light dark")
+        }
 
         return output
     }
