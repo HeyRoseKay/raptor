@@ -39,7 +39,7 @@
 
 /* ------- ORDERED LISTS ------- */
 .list-ordered {
-    counter-reset: list-item 1;
+    counter-reset: list-item;
 }
 
 .list-ordered > .list-row {
