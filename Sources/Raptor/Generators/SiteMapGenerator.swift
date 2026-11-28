@@ -21,10 +21,10 @@ struct SiteMapGenerator: Sendable {
         let isDefaultLocale = locale == site.defaultLocale
         let isLocalized = site.isMultilingual && !isDefaultLocale
 
-        let prefix = isLocalized ? "/\(locale.asRFC5646.lowercased())" : ""
+        let prefix = isLocalized ? locale.asRFC5646.lowercased() : ""
 
         let urls = siteMap.map { entry in
-            let absolute = baseURL.appendingPathComponent(prefix + "/" + entry.path).absoluteString
+            let absolute = Self.absoluteURL(base: baseURL, components: [prefix, entry.path])
             return """
             <url>
               <loc>\(absolute)</loc>
@@ -53,7 +53,8 @@ struct SiteMapGenerator: Sendable {
 
         let indexXML = site.locales.map { locale in
             let id = locale.asRFC5646.lowercased()
-            return "<sitemap><loc>\(site.url.absoluteString)\(id)/sitemap.xml</loc></sitemap>"
+            let loc = absoluteURL(base: site.url, components: [id, "sitemap.xml"])
+            return "<sitemap><loc>\(loc)</loc></sitemap>"
         }.joined(separator: "\n")
 
         return """
@@ -62,5 +63,17 @@ struct SiteMapGenerator: Sendable {
         \(indexXML)
         </sitemapindex>
         """
+    }
+
+    /// Joins a base URL and path components with exactly one slash between each part.
+    /// An empty path gives the site root with a trailing slash, e.g. `https://example.com/`.
+    static func absoluteURL(base: URL, components: [String]) -> String {
+        let slashes = CharacterSet(charactersIn: "/")
+        let root = base.absoluteString.trimmingCharacters(in: slashes)
+        let path = components
+            .map { $0.trimmingCharacters(in: slashes) }
+            .filter { !$0.isEmpty }
+            .joined(separator: "/")
+        return root + "/" + path
     }
 }
